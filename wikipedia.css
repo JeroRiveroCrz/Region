@@ -1,0 +1,318 @@
+/*
+  Wikipedia para Obsidian
+  -----------------------------------------------------------
+  Se activa por nota con la propiedad cssclasses:
+    - wiki        -> artículos y categorías
+    - wiki-home   -> la Portada (además de wiki)
+
+  Piezas que usa:
+    > [!infobox] Título        -> cuadro de datos flotante a la derecha
+    > [!categorias] Categorías: [[Ubicaciones]]   -> pie de categorías
+*/
+
+/* ---------- Colores y fuentes ---------- */
+body {
+  --wiki-text: #202122;
+  --wiki-link: #0645ad;
+  --wiki-red: #ba0000;
+  --wiki-border: #a2a9b1;
+  --wiki-bg-soft: #f8f9fa;
+  --wiki-bg-head: #eaecf0;
+  --wiki-bg-info-title: #cedff2;
+  --wiki-serif: "Linux Libertine", "Georgia", "Times New Roman", serif;
+  --wiki-sans: -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+}
+
+.theme-dark {
+  --wiki-text: #eaecf0;
+  --wiki-link: #6ea8fe;
+  --wiki-red: #ff7b72;
+  --wiki-border: #54595d;
+  --wiki-bg-soft: #1b1d20;
+  --wiki-bg-head: #2a2d31;
+  --wiki-bg-info-title: #2b3a52;
+}
+
+/* ---------- Página ---------- */
+.wiki {
+  --file-line-width: 1040px;
+  --link-color: var(--wiki-link);
+  --link-color-hover: var(--wiki-link);
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-unresolved-color: var(--wiki-red);
+  --link-unresolved-opacity: 1;
+  --link-external-color: var(--wiki-link);
+  --link-external-color-hover: var(--wiki-link);
+  --link-external-decoration: none;
+  --link-external-decoration-hover: underline;
+  font-family: var(--wiki-sans);
+}
+
+.markdown-preview-view.wiki,
+.markdown-source-view.wiki {
+  color: var(--wiki-text);
+}
+
+/* Las propiedades (frontmatter) no se muestran en los artículos */
+.wiki .metadata-container,
+.wiki .frontmatter-container {
+  display: none;
+}
+
+/* Título de la página */
+.wiki .inline-title {
+  font-family: var(--wiki-serif);
+  font-size: 2em;
+  font-weight: 400;
+  color: var(--wiki-text);
+  border-bottom: 1px solid var(--wiki-border);
+  padding-bottom: 0.15em;
+  margin-bottom: 0.5em;
+}
+
+/* ---------- Encabezados ---------- */
+.wiki h1,
+.wiki h2,
+.wiki .HyperMD-header-1,
+.wiki .HyperMD-header-2,
+.wiki .cm-header-1,
+.wiki .cm-header-2 {
+  font-family: var(--wiki-serif);
+  font-weight: 400;
+  color: var(--wiki-text);
+}
+
+.wiki h1,
+.wiki h2,
+.wiki .HyperMD-header-1,
+.wiki .HyperMD-header-2 {
+  border-bottom: 1px solid var(--wiki-border);
+  padding-bottom: 0.17em;
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+}
+
+.wiki h1,
+.wiki .HyperMD-header-1,
+.wiki .cm-header-1 {
+  font-size: 1.8em;
+}
+
+.wiki h2,
+.wiki .HyperMD-header-2,
+.wiki .cm-header-2 {
+  font-size: 1.5em;
+}
+
+.wiki h3,
+.wiki h4,
+.wiki h5,
+.wiki h6,
+.wiki .cm-header-3,
+.wiki .cm-header-4,
+.wiki .cm-header-5,
+.wiki .cm-header-6 {
+  font-family: var(--wiki-sans);
+  font-weight: 700;
+  color: var(--wiki-text);
+  border-bottom: none;
+}
+
+.wiki h3,
+.wiki .cm-header-3 {
+  font-size: 1.2em;
+  margin-top: 1em;
+}
+
+.wiki h4,
+.wiki .cm-header-4 {
+  font-size: 1.05em;
+}
+
+/* ---------- Texto y listas ---------- */
+.wiki p {
+  line-height: 1.6;
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.wiki li {
+  line-height: 1.6;
+}
+
+.wiki strong {
+  font-weight: 700;
+}
+
+/* ---------- Enlaces ---------- */
+.wiki a.internal-link,
+.wiki a.external-link,
+.wiki .cm-hmd-internal-link,
+.wiki .cm-hmd-internal-link .cm-underline,
+.wiki .cm-link,
+.wiki .cm-url {
+  color: var(--wiki-link);
+  text-decoration: none;
+}
+
+.wiki a.internal-link:hover,
+.wiki a.external-link:hover {
+  text-decoration: underline;
+}
+
+.wiki a.internal-link.is-unresolved,
+.wiki .cm-hmd-internal-link.is-unresolved,
+.wiki .is-unresolved .cm-underline {
+  color: var(--wiki-red);
+  opacity: 1;
+}
+
+/* ---------- Tablas (wikitable) ---------- */
+.wiki table {
+  border-collapse: collapse;
+  background: var(--wiki-bg-soft);
+  border: 1px solid var(--wiki-border);
+  font-size: 0.92em;
+  margin: 1em 0;
+}
+
+.wiki table th,
+.wiki table td {
+  border: 1px solid var(--wiki-border);
+  padding: 0.35em 0.6em;
+  vertical-align: top;
+}
+
+.wiki table th {
+  background: var(--wiki-bg-head);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Cuadro de datos (infobox) ---------- */
+.wiki .callout[data-callout="infobox"] {
+  float: right;
+  clear: right;
+  width: 320px;
+  max-width: 100%;
+  margin: 0.3em 0 1em 1.5em;
+  padding: 0;
+  background-color: var(--wiki-bg-soft);
+  border: 1px solid var(--wiki-border);
+  border-radius: 0;
+  mix-blend-mode: normal;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.wiki .callout[data-callout="infobox"] .callout-title {
+  justify-content: center;
+  padding: 0.55em 0.6em;
+  background-color: var(--wiki-bg-info-title);
+  color: var(--wiki-text);
+  font-family: var(--wiki-serif);
+  font-size: 1.3em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wiki .callout[data-callout="infobox"] .callout-icon,
+.wiki .callout[data-callout="infobox"] .callout-fold {
+  display: none;
+}
+
+.wiki .callout[data-callout="infobox"] .callout-content {
+  padding: 0;
+}
+
+.wiki .callout[data-callout="infobox"] table {
+  width: 100%;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font-size: 1em;
+}
+
+.wiki .callout[data-callout="infobox"] thead {
+  display: none;
+}
+
+.wiki .callout[data-callout="infobox"] table td {
+  border: none;
+  border-top: 1px solid var(--wiki-border);
+  padding: 0.35em 0.6em;
+}
+
+.wiki .callout[data-callout="infobox"] table td:first-child {
+  width: 38%;
+  font-weight: 700;
+  background: var(--wiki-bg-head);
+}
+
+/* ---------- Pie de categorías ---------- */
+.wiki .callout[data-callout="categorias"] {
+  clear: both;
+  margin-top: 2em;
+  padding: 0.4em 0.9em;
+  background-color: var(--wiki-bg-soft);
+  border: 1px solid var(--wiki-border);
+  border-radius: 0;
+  mix-blend-mode: normal;
+  font-size: 0.9em;
+}
+
+.wiki .callout[data-callout="categorias"] .callout-icon,
+.wiki .callout[data-callout="categorias"] .callout-fold {
+  display: none;
+}
+
+.wiki .callout[data-callout="categorias"] .callout-title {
+  padding: 0;
+  font-weight: 400;
+  color: var(--wiki-text);
+}
+
+.wiki .callout[data-callout="categorias"] .callout-content {
+  display: none;
+}
+
+/* ---------- Portada ---------- */
+.wiki-home .inline-title {
+  text-align: center;
+  font-size: 2.4em;
+}
+
+.wiki-home table {
+  width: 100%;
+  table-layout: fixed;
+  border: none;
+  background: none;
+  border-collapse: separate;
+  border-spacing: 12px;
+  font-size: 1em;
+}
+
+.wiki-home table thead {
+  display: none;
+}
+
+.wiki-home table td {
+  border: 1px solid var(--wiki-border);
+  background: var(--wiki-bg-soft);
+  padding: 1em 1.2em;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.wiki-home table td:empty {
+  border: none;
+  background: none;
+}
+
+.wiki-home table td strong {
+  font-family: var(--wiki-serif);
+  font-size: 1.35em;
+  font-weight: 700;
+}

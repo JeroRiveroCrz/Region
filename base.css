@@ -1,0 +1,57 @@
+
+/* Estilos base (reemplazan lo que Obsidian aporta por sí mismo). Generado por generar_wiki.py */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #202122;
+  font-size: 16px;
+}
+body.theme-dark { background: #101214; color: #eaecf0; }
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 1.2em; flex-wrap: wrap;
+  padding: .55em 1.2em;
+  background: var(--wiki-bg-soft, #f8f9fa);
+  border-bottom: 1px solid var(--wiki-border, #a2a9b1);
+  font-family: var(--wiki-sans, sans-serif);
+}
+.barra a { color: var(--wiki-link, #0645ad); text-decoration: none; }
+.barra a:hover { text-decoration: underline; }
+.barra .marca { font-family: var(--wiki-serif, serif); font-size: 1.15em; font-weight: 700; color: var(--wiki-text, #202122); }
+.barra .marca:hover { text-decoration: none; }
+.buscador { margin-left: auto; position: relative; }
+.buscador input {
+  width: 16em; max-width: 60vw; padding: .35em .6em;
+  border: 1px solid var(--wiki-border, #a2a9b1); border-radius: 3px;
+  background: var(--wiki-bg-soft, #fff); color: var(--wiki-text, #202122); font-size: .95em;
+}
+#resultados {
+  display: none; position: absolute; right: 0; top: 2.3em; width: 26em; max-width: 90vw;
+  max-height: 60vh; overflow: auto;
+  background: var(--wiki-bg-soft, #fff); border: 1px solid var(--wiki-border, #a2a9b1);
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+}
+#resultados a { display: block; padding: .5em .8em; border-bottom: 1px solid var(--wiki-bg-head, #eee); color: var(--wiki-text, #202122); text-decoration: none; }
+#resultados a:hover { background: var(--wiki-bg-head, #eee); }
+#resultados b { color: var(--wiki-link, #0645ad); }
+#resultados small { display: block; opacity: .75; margin-top: .15em; }
+.pagina { max-width: var(--file-line-width, 1040px); margin: 0 auto; padding: 1.2em 1.6em 3em; }
+.inline-title { margin: .3em 0 .5em; }
+.callout { margin: 1em 0; padding: .6em .9em; border: 1px solid var(--wiki-border, #a2a9b1); background: var(--wiki-bg-soft, #f8f9fa); }
+.callout-title { display: flex; align-items: center; gap: .5em; font-weight: 700; }
+.callout-icon { display: none; }
+.pie { margin-top: 3em; padding-top: .8em; border-top: 1px solid var(--wiki-border, #a2a9b1); font-size: .8em; opacity: .7; font-family: var(--wiki-sans, sans-serif); }
+blockquote { margin: 1em 0; padding: .1em 1em; border-left: 3px solid var(--wiki-border, #a2a9b1); }
+pre { overflow: auto; padding: .8em; background: var(--wiki-bg-soft, #f8f9fa); border: 1px solid var(--wiki-border, #a2a9b1); }
+code { font-family: Consolas, monospace; font-size: .92em; }
+img { max-width: 100%; height: auto; }
+a.internal-link.is-unresolved { cursor: help; }
+mark { background: #fff3a3; color: inherit; }
+hr { border: none; border-top: 1px solid var(--wiki-border, #a2a9b1); margin: 1.5em 0; }
+@media (max-width: 760px) {
+  .pagina { padding: 1em; }
+  .wiki .callout[data-callout="infobox"] { float: none !important; width: 100% !important; margin: 0 0 1em 0 !important; }
+}
+@media print { .barra { display: none; } }
